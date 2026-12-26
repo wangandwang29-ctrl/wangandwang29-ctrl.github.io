@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="个人工具与项目实践，涵盖微信、平台历史、影像归档和科研数据处理。">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<title>王长杰 · 工具</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body class="catalog">
+<a class="skip" href="#main">跳至正文</a>
+<header class="frame bar" id="top">
+<a class="wordmark" href="index.html" aria-label="王长杰的主页">C. Wang</a>
+<nav aria-label="主导航">
+<a href="index.html">首页</a>
+<a aria-current="page" href="tools.html">工具</a>
+<a class="language" href="tools-en.html" lang="en" hreflang="en" aria-label="View in English">English</a>
+</nav></header>
+<main id="main" class="frame">
+
+<section class="catalog-head split">
+<div><h1>工具</h1></div>
+<div>
+<p class="deck">收录 23 项工具与实践，涵盖个人记录、影像归档和科研数据处理。</p>
+<p class="notice">其中 8 项提供交互演示。个人记录均为虚构样例，科研项目链接到公开档案。</p>
+</div>
+</section>
+<div class="catalog-body split">
+<aside class="filters js-only" aria-label="筛选工具">
+<div class="rail">
+<div class="filterlist" role="group" aria-label="项目分类">
+<button type="button" data-group="all" aria-pressed="true"><span>全部项目</span><small>23</small></button>
+<button type="button" data-group="platforms" aria-pressed="false"><span>聊天与平台</span><small>8</small></button>
+<button type="button" data-group="images" aria-pressed="false"><span>照片与影像</span><small>5</small></button>
+<button type="button" data-group="records" aria-pressed="false"><span>生活记录</span><small>5</small></button>
+<button type="button" data-group="science" aria-pressed="false"><span>科研与工程</span><small>5</small></button>
+<button type="button" data-group="interactive" aria-pressed="false"><span>可试用</span><small>8</small></button>
+</div>
+<label class="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.4" cy="8.4" r="5.6"/><path d="m13 13 5 5"/></svg>
+<input type="search" id="query" maxlength="70" autocomplete="off" aria-label="搜索所有工具" placeholder="搜索所有工具"></label>
+</div></aside>
+<div class="directory">
+<div id="matches" aria-live="polite" class="sr"></div>
+<div class="empty" hidden><p>没有匹配的项目。</p><button type="button">查看全部</button></div>
+<section class="group" id="platforms"><h2>聊天与平台</h2>
+<details id="wechat" class="project" data-demo="chat" data-alias="WeChat archive &amp; search Search conversations by date and keyword, including exchanges that span midnight.">
+<summary><span class="project-name">微信记录读取与检索</span><span class="hint">交互演示</span><span class="plus" aria-hidden="true"></span><span class="summary">按日期、会话和关键词查找消息，保留跨天的上下文。</span></summary>
+<div class="detail"><p>通过 wechat-cli-rs 只读访问本人授权的记录。增量归档时核对上下批次的重叠消息，媒体内容保留类型和时间。批次核验完成后再更新读取位置。</p>
+<div class="demo js-only"><div class="demo-heading"><span>本地程序</span><span>虚构样例</span></div><div class="stage"></div></div>
+</div></details>
+<details id="xiaohongshu" class="project" data-demo="platform" data-alias="Xiaohongshu browsing history Organize views, saves and likes by post ID while preserving date ranges.">
+<summary><span class="project-name">小红书浏览记录整理</span><span class="hint">交互演示</span><span class="plus" aria-hidden="true"></span><span class="summary">按笔记编号整理浏览、收藏和点赞，保留原始日期范围。</span></summary>
+<div class="detail"><p>在本人可见的列表里，将笔记与上方的日期分组对应。跨页时按笔记编号核对重复项。“一周内”保留为范围，只有能定位到具体日期的记录才进入当天清单。</p>
+<div class="demo js-only"><div class="demo-heading"><span>工作流程</span><span>虚构样例</span></div><div class="stage"></div></div>
+</div></details>
+<details id="bilibili" class="project" data-demo="platform" data-alias="Bilibili viewing history Distinguish repeat plays, watch progress and saves for the same video.">
+<summary><span class="project-name">B 站观看历史与收藏</span><span class="hint">交互演示</span><span class="plus" aria-hidden="true"></span><span class="summary">区分重复观看、播放进度和收藏，保留同一视频的多次观看。</span></summary>
+<div class="detail"><p>按视频编号和观看时间识别一次播放。合并相邻页面时去掉同一条重复记录，另一次观看仍单独保留。播放进度和“已看完”沿用页面标记。</p>
+<div class="demo js-only"><div class="demo-heading"><span>工作流程</span><span>虚构样例</span></div><div class="stage"></div></div>
+</div></details>
+<details id="douyin" class="project" data-demo="platform" data-alias="Douyin activity history Track views, likes and saves separately when a post reappears.">
+<summary><span class="project-name">抖音观看与互动记录</span><span class="hint">交互演示</span><span class="plus" aria-hidden="true"></span><span class="summary">分别整理观看、喜欢和收藏，识别重复出现的作品。</span></summary>
+<div class="detail"><p>从本人账号可见的列表中提取作品编号和内容类型。用编号比较前后两次记录，保留同一作品上的不同动作。日期或播放进度缺失时保留空值。</p>
+<div class="demo js-only"><div class="demo-heading"><span>工作流程</span><span>虚构样例</span></div><div class="stage"></div></div>
+</div></details>
+<details id="douyin-messages" class="project" data-demo="" data-alias="Douyin message search Search an existing local export by thread, date and text.">
+<summary><span class="project-name">抖音消息查询</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">在本人已导出的消息库中检索会话、时间和正文。</span></summary>
+<div class="detail"><p>用 SQLite 只读查询已有档案，补全可识别的会话名称，按消息类型统计数量。查询结果可按时间顺序导出，供后续整理。</p>
+</div></details>
+<details id="web-history" class="project" data-demo="" data-alias="Browser visit reconciliation Keep page visits, video plays and saved items separate.">
+<summary><span class="project-name">网页访问记录核对</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">把打开网页、播放视频和收藏内容分开统计。</span></summary>
+<div class="detail"><p>从本机浏览器历史中识别三平台的内容链接，按访问编号做增量记录。将主页、搜索等导航页与内容页分开，避免把一次打开计作一次完整观看。</p>
+</div></details>
+<details id="conversation" class="project" data-demo="" data-alias="Conversation context for drafting Prepare a thread for drafting with speaker labels and the latest message time.">
+<summary><span class="project-name">会话上下文与回复辅助</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">围绕一段对话整理前后文，标出最后发言人和消息时间。</span></summary>
+<div class="detail"><p>按指定会话读取相邻消息，区分最后一条消息与最后一条收到的消息，标出未核实的图片和语音。草稿由本人审阅并自行发送。</p>
+</div></details>
+<details id="language" class="project" data-demo="" data-alias="Writing patterns in chat Measure message length, punctuation and how I split replies across messages.">
+<summary><span class="project-name">聊天表达习惯分析</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">统计自己的消息长度、拆句方式、标点和常用表达。</span></summary>
+<div class="detail"><p>只分析本人发出的文本，先剔除系统提示和媒体占位，再按会话比较长度分布和典型表达。输出统计摘要和可回查的文本例子。</p>
+</div></details>
+</section>
+<section class="group" id="images"><h2>照片与影像</h2>
+<details id="photos" class="project" data-demo="portraits" data-alias="Portrait screening Find possible portraits with face counts and frame coverage, then review the shortlist.">
+<summary><span class="project-name">个人照片识别与筛选</span><span class="hint">交互演示</span><span class="plus" aria-hidden="true"></span><span class="summary">检测照片中的人脸，按人数线索和画面占比初筛，再逐张复核。</span></summary>
+<div class="detail"><p>先根据 EXIF 校正照片方向，再用 OpenCV 的正面人脸检测器定位候选区域。按检测框数量和面积整理缩略图，人物身份由人工确认。</p>
+<div class="demo js-only"><div class="demo-heading"><span>本地程序</span><span>虚构样例</span></div><div class="stage"></div></div>
+</div></details>
+<details id="live-photo" class="project" data-demo="pairing" data-alias="Live Photo pairing Pair HEIC or JPEG stills with their MOV clips.">
+<summary><span class="project-name">实况照片配对</span><span class="hint">交互演示</span><span class="plus" aria-hidden="true"></span><span class="summary">将 HEIC 或 JPEG 原片与对应的 MOV 短片配成一组。</span></summary>
+<div class="detail"><p>优先核对照片与视频的内容标识，再比较拍摄时间和文件名。缺少配对证据或同一编号有多个候选时，保留原件并列入待检查清单。</p>
+<div class="demo js-only"><div class="demo-heading"><span>本地程序</span><span>虚构样例</span></div><div class="stage"></div></div>
+</div></details>
+<details id="originals" class="project" data-demo="" data-alias="iCloud originals archive Check exported originals, find duplicates and file them by capture date.">
+<summary><span class="project-name">iCloud 原片归档</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">检查原片包的完整性，按拍摄日期归档并识别重复文件。</span></summary>
+<div class="detail"><p>导入前核对压缩包成员、文件大小和内容摘要。照片优先读 EXIF，视频读取 QuickTime 时间。保留原相机文件名与归档路径的对应关系，支持从中断处继续。</p>
+</div></details>
+<details id="photo-timeline" class="project" data-demo="" data-alias="Photo &amp; video timeline Align timestamps across cameras and build daily previews with stills from video.">
+<summary><span class="project-name">照片与视频时间线</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">对齐相机时钟和时区，抽取视频关键画面，生成按天排列的预览。</span></summary>
+<div class="detail"><p>按拍摄时刻、时区偏移和地点线索核对跨设备文件。将无法确定日期的素材留待复核。预览与原片分开，时间修正保留依据。</p>
+</div></details>
+<details id="nas" class="project" data-demo="" data-alias="NAS migration checks Migrate media into existing folders without losing same-name variants.">
+<summary><span class="project-name">NAS 照片迁移与校验</span><span class="hint">项目实践</span><span class="plus" aria-hidden="true"></span><span class="summary">沿用已有年月目录迁移照片，遇到同名的不同文件保留两个版本。</span></summary>
+<div class="detail"><p>先比较文件内容，再决定复用或改名。传输完成后从存储端读回，逐个比较 SHA-256 摘要，同时核对实况照片的静态图和短片。</p>
+</div></details>
+</section>
+<section class="group" id="records"><h2>生活记录</h2>
+<details id="journal" class="project" data-demo="" data-alias="Daily journal &amp; search Index conversations, photos and work notes by event, date and person.">
+<summary><span class="project-name">多来源日记与检索</span><span class="hint">工作流程</span><span class="plus" aria-hidden="true"></span><span class="summary">把聊天、照片和当日工作整理为日记，按人物、日期和事件回查。</span></summary>
+<div class="detail"><p>按事件发生日组织时间线，把计划、本人经历和转述分开。为每条记录保留来源索引，补到迟来的照片或消息后重新核对对应日期。</p>
+</div></details>
+<details id="payments" class="project" data-demo="cost" data-alias="WeChat Pay reconciliation Separate payments, refunds and confirmed reimbursements to find the personal share.">
+<summary><span class="project-name">微信账单与实际支出</span><span class="hint">交互演示</span><span class="plus" aria-hidden="true"></span><span class="summary">把商户付款、退款和已确认的分摊回款分开，算清自己实际承担的金额。</span></summary>
+<div class="detail"><p>先导入账单并核对原交易，再结合时间相邻的记录确认退款、代付和分摊。无法确定归属的款项单独保留，避免把每笔转入都当成回款。</p>
+<div class="demo js-only"><div class="demo-heading"><span>本地程序</span><span>试算</span></div><div class="stage"></div></div>
+</div></details>
+<details id="activity" class="project" data-demo="" data-alias="Daily activity summaries Combine activity exports by local date and summarize steps, distance and walking metrics.">
+<summary><span class="project-name">运动数据日汇总</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">将导出的运动记录按本地日期去重，汇总步数、距离与步行指标。</span></summary>
+<div class="detail"><p>解析 Health Auto Export 的 JSON 文件。处理多次导出重叠的样本，步数和路程按天相加，步速等指标按中位数汇总。</p>
+</div></details>
+<details id="chat-album" class="project" data-demo="" data-alias="Conversation yearbook Turn chat days, consecutive activity and call duration into a phone-sized yearbook.">
+<summary><span class="project-name">聊天年报与通话统计</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">把聊天日期、连续联系天数和通话时长排成适合手机阅读的图册。</span></summary>
+<div class="detail"><p>按通话记录核对实际时长，识别重复出现的同一次通话。先计算汇总表，再生成手机竖版 PDF 和离线网页，逐页检查显示结果。</p>
+</div></details>
+<details id="travel" class="project" data-demo="" data-alias="Travel albums &amp; meal logs Connect photos, travel plans and receipts into a day-by-day itinerary.">
+<summary><span class="project-name">旅行影集与用餐记录</span><span class="hint">项目实践</span><span class="plus" aria-hidden="true"></span><span class="summary">用照片、行程和消费记录串起一次旅行，还原每天去过的地点和餐馆。</span></summary>
+<div class="detail"><p>以拍摄时间建立候选照片集，按行程和票据逐项核对。把行前计划和实际到访分开，保留照片、消费与地点之间的出处，生成适合手机阅读的影集。</p>
+</div></details>
+</section>
+<section class="group" id="science"><h2>科研与工程</h2>
+<details id="mediterranean" class="project" data-demo="" data-alias="Mediterranean float &amp; eddy analysis Match BGC-Argo profiles to eddies and compare deep chlorophyll maxima.">
+<summary><span class="project-name">地中海浮标与涡旋数据分析</span><span class="hint">公开代码</span><span class="plus" aria-hidden="true"></span><span class="summary">把 BGC-Argo 剖面与海洋涡旋匹配，比较深层叶绿素峰的形态。</span></summary>
+<div class="detail"><p>公开档案含 71 个浮标的 5,903 条剖面相关数据、模型输出、图表输入以及 Python 与 MATLAB 复现脚本。与刘汾汾合作。</p>
+<p class="archive-link"><a class="ext" href="https://doi.org/10.5281/zenodo.24807035" target="_blank" rel="noopener noreferrer">在 Zenodo 查看数据与代码<svg class="arrow" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3 M4 3h9v9"/></svg></a></p>
+</div></details>
+<details id="southern-ocean" class="project" data-demo="" data-alias="Southern Ocean front analysis Reproduce chlorophyll sections at fronts from sensors carried by southern elephant seals.">
+<summary><span class="project-name">南大洋锋面观测与绘图</span><span class="hint">公开代码</span><span class="plus" aria-hidden="true"></span><span class="summary">整理南象海豹搭载的传感器记录，复现锋面附近的叶绿素剖面图。</span></summary>
+<div class="detail"><p>公开档案记录了 4,188 条剖面和 786 个采样事件的对应关系，提供分析输入、逐图数据、Python 脚本和上游数据说明。与刘汾汾合作。</p>
+<p class="archive-link"><a class="ext" href="https://doi.org/10.5281/zenodo.24944365" target="_blank" rel="noopener noreferrer">在 Zenodo 查看数据与代码<svg class="arrow" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3 M4 3h9v9"/></svg></a></p>
+</div></details>
+<details id="verification" class="project" data-demo="" data-alias="Research figure verification Recover figure inputs from a finished report and recompute key values.">
+<summary><span class="project-name">科研图表与结果复核</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">从成品报告中提取图表数据，重新计算关键数字并检查一致性。</span></summary>
+<div class="detail"><p>把用于复算的表格随报告归档。重新读取成品，核对图号、样本量、统计口径和正文数值，保留独立的检查记录。</p>
+</div></details>
+<details id="research-archive" class="project" data-demo="" data-alias="Research versioning &amp; backup Track revisions, reproduction commands and verified backups for each research round.">
+<summary><span class="project-name">科研项目版本与备份</span><span class="hint">本地程序</span><span class="plus" aria-hidden="true"></span><span class="summary">按研究轮次记录修改、复算入口和交付版本，核验本地备份。</span></summary>
+<div class="detail"><p>通过 Python 和 Git 检查项目边界与已有改动，按清单选取待归档文件。原始观测与轻量代码分开管理，备份后核对文件清单和内容摘要。</p>
+</div></details>
+<details id="land-grid" class="project" data-demo="grid" data-alias="A land–ocean grid from memory Approximate coastlines with geometric shapes on a two-degree grid.">
+<summary><span class="project-name">世界海陆网格重建</span><span class="hint">交互演示</span><span class="plus" aria-hidden="true"></span><span class="summary">用几何图形近似大陆和岛屿，在 2° 网格上逐点判断海陆。</span></summary>
+<div class="detail"><p>这是一次用模型地理知识重建地图的实验。程序以多边形和椭圆等图形近似地理轮廓，判断 16,200 个网格中心的位置。下图使用实验输出的原始矩阵，只用于展示近似误差。</p>
+<div class="demo js-only" data-grid="00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007e000000000000000000000000000000000000001fe1ffffc000000007fc00020000000000000000000001feffffff0000fe00000000f800000000000000000000fc07fffff80007c000060000000000000000000000001fe01fffff0000000001e07fffe003fe0000000001f78000f8fffff000000000781ffffffff0000000000001fff01fc7fffe000000000e3fffffffffff000003fffffffff1fc3fff000003fe003ffffffffffffffe01ffffffffffdfc1ffc000007fffffffffffffffffffe03ffffffffffdfc0ff03e001f7ffffffffffffffffffe01ffffffffffef807c000003f7ffffffffffffffffff001ffffffffc0000018000007e7fffffffffffffffffe000f80fffffc01800000000c7efffffffffffffffffe00000001ffffc01f80000000c187fffffffffffffff3e00000000ffffe01fe0000006c11fffffffffffffffe3c000fe0007ffff03ff8000006c7ffffffffffffffffc18000000003ffffffffe000006dfffffffffffffffffc00000000001fffffffff0000003fffffffffffffffffc00000000000ffffffff60000007fffffffffffffffffc00000000000fffffff800000007f7f87fffffffffff8400000000000fffffff00000007f39f03ffffffffffe0e00000000000ffffffc00000007e26f87ffffffffffc08000000000007fffff000000007c2047fffffffffffe08000000000007fffff00000000700c03ffffffffffe608000000000003fffff000000001fe022ffffffffffe4f0000000000001ffffc000000003fe000ffffffffffc100000000000000ffffc000000007ffffdffffffffffe0000000000000003ff8c00000000fffffffcffffffffe0000000000000003fc0400000001fffffcff3fffffffc0000000000000001f80100000001fffffe7fe7ffffffe0000000000000000781e80000003ffffff7fe07fffff200000000030000007c0fc0000007ffffff3fc03f8ff8000000000000000003c00f0000007ffffffbf803f07fc200000000000000001fc000000007ffffff9f001e07f020000000000000000006000000007ffffffde001c03f020000000000000000003000000003ffffffc0001c09f0200000000000000000018fe000001fffffffe000c09f000000000000000000000fff000001fffffffe000a00e00c0000000000000000001ff800000fffffffe000200c0180000000000000000001fff00000607ffffe000006c0100000000000000000001fff00000003ffffc000003c7800000000000000000001fff80000003ffff00000018ff00000000000000000083fffc0000003fffc0000000cfc00000000000000000003ffff8000001fffc000000067c0f800000000000000003ffffe000001fffc00000006040fe00000000000000003fffff000001fffc00000003e003f18000000000000003fffff000001fffc000000000fc0786000000000000001ffffe000001fffc000000000000002000000000000000ffffc000000fff84000000000138000000000000000007fffc000000fff8e000000000ffc000000000000000003fffc000000fff0e000000001ffc000000000000000001fffc000000fff0e000000007ffe000000000000000001fff80000007fe0e00000000ffff00c000000000000001fff00000007fe0e00000001ffff800000000000000001ffc00000007fe0400000003ffff800000000000000001ff800000007fc0000000001ffffc00000000000000001ff800000003fc0000000001ffffe00000000000000003ff000000003f80000000001ffffc00000000000000003ff000000001f00000000000f0ffc00000000000000003fe000000000000000000000007fc00800000000000007fc000000000000000000000001f800c00000000000007f00000000000000000000000000000c00000000000007e00000000000000000000000003001e00000000000007c0000000000000000000000000300300000000000000780000000000000000000000000000700000000000000780000000000000000000000000000600000000000000700000000000000000000000000000000000000000000718000000000000000000000000000000000000000000380000000000000000000000000000000000000000000180010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038000000000000000000000000000000000000000000070000000000000ff01ffffffff0000000000000000000e000000000007fffffffffffffe000000000000000003c0000007ffffffffe1fffffffffc0000000000000fffe0000003fffffffffe1ffffffffff0000001fffffffffff00000ffffffffffffffffffffffc00003ffffffffe0000001ffffffffffffffffffffffff80000ffffffffe0000001fffffffffffffffffffffffc00000ffffffffe0000001fffffffffffffffffffffffc00000ffffffffe0000001fffffffffffffffffffffffc00000fffffffffffffffffffffffffffffffffffffffc00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"><div class="demo-heading"><span>实验</span><span>2° 网格</span></div><div class="stage"></div></div>
+</div></details>
+</section>
+</div></div>
+</main>
+<footer class="frame foot">
+<div class="footlinks"><a class="ext" href="https://orcid.org/0009-0007-9119-5497" target="_blank" rel="noopener noreferrer">ORCID<svg class="arrow" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3 M4 3h9v9"/></svg></a><a class="ext" href="https://github.com/wangandwang29-ctrl" target="_blank" rel="noopener noreferrer">GitHub<svg class="arrow" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3 M4 3h9v9"/></svg></a></div>
+
+<a href="#top" class="back">回到顶部 ↑</a>
+</footer>
+</body></html>

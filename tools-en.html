@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tools for message archives, personal media, activity records and oceanographic data.">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<title>Changjie Wang · Tools</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body class="catalog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="frame bar" id="top">
+<a class="wordmark" href="en.html" aria-label="Changjie Wang home">C. Wang</a>
+<nav aria-label="Main">
+<a href="en.html">Profile</a>
+<a aria-current="page" href="tools-en.html">Tools</a>
+<a class="language" href="tools.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换至中文">中文</a>
+</nav></header>
+<main id="main" class="frame">
+
+<section class="catalog-head split">
+<div><h1>Tools</h1></div>
+<div>
+<p class="deck">23 tools and projects for personal archives, photography and ocean research.</p>
+<p class="notice">8 interactive demos. Personal records are fictional. Research links lead to public archives.</p>
+</div>
+</section>
+<div class="catalog-body split">
+<aside class="filters js-only" aria-label="Filter tools">
+<div class="rail">
+<div class="filterlist" role="group" aria-label="Categories">
+<button type="button" data-group="all" aria-pressed="true"><span>All projects</span><small>23</small></button>
+<button type="button" data-group="platforms" aria-pressed="false"><span>Messages & platforms</span><small>8</small></button>
+<button type="button" data-group="images" aria-pressed="false"><span>Photos & video</span><small>5</small></button>
+<button type="button" data-group="records" aria-pressed="false"><span>Personal archives</span><small>5</small></button>
+<button type="button" data-group="science" aria-pressed="false"><span>Research & engineering</span><small>5</small></button>
+<button type="button" data-group="interactive" aria-pressed="false"><span>Interactive</span><small>8</small></button>
+</div>
+<label class="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.4" cy="8.4" r="5.6"/><path d="m13 13 5 5"/></svg>
+<input type="search" id="query" maxlength="70" autocomplete="off" aria-label="Search all tools" placeholder="Search all tools"></label>
+</div></aside>
+<div class="directory">
+<div id="matches" aria-live="polite" class="sr"></div>
+<div class="empty" hidden><p>No matching projects.</p><button type="button">Show all</button></div>
+<section class="group" id="platforms"><h2>Messages & platforms</h2>
+<details id="wechat" class="project" data-demo="chat" data-alias="微信记录读取与检索 按日期、会话和关键词查找消息，保留跨天的上下文。">
+<summary><span class="project-name">WeChat archive & search</span><span class="hint">Demo</span><span class="plus" aria-hidden="true"></span><span class="summary">Search conversations by date and keyword, including exchanges that span midnight.</span></summary>
+<div class="detail"><p>I use wechat-cli-rs to read my own authorized history. The archive checks for overlap between batches and retains timestamps and placeholders for media. It advances the checkpoint after verification.</p>
+<div class="demo js-only"><div class="demo-heading"><span>Local software</span><span>Sample data</span></div><div class="stage"></div></div>
+</div></details>
+<details id="xiaohongshu" class="project" data-demo="platform" data-alias="小红书浏览记录整理 按笔记编号整理浏览、收藏和点赞，保留原始日期范围。">
+<summary><span class="project-name">Xiaohongshu browsing history</span><span class="hint">Demo</span><span class="plus" aria-hidden="true"></span><span class="summary">Organize views, saves and likes by post ID while preserving date ranges.</span></summary>
+<div class="detail"><p>I match each visible post to its date heading and check IDs across page boundaries. An item labeled “within a week” keeps that range. Only a record with a known date enters the daily list.</p>
+<div class="demo js-only"><div class="demo-heading"><span>Workflow</span><span>Sample data</span></div><div class="stage"></div></div>
+</div></details>
+<details id="bilibili" class="project" data-demo="platform" data-alias="B 站观看历史与收藏 区分重复观看、播放进度和收藏，保留同一视频的多次观看。">
+<summary><span class="project-name">Bilibili viewing history</span><span class="hint">Demo</span><span class="plus" aria-hidden="true"></span><span class="summary">Distinguish repeat plays, watch progress and saves for the same video.</span></summary>
+<div class="detail"><p>A video ID and viewing time identify a play. The workflow removes overlapping page entries, keeps distinct plays and carries over the platform’s progress and completion labels.</p>
+<div class="demo js-only"><div class="demo-heading"><span>Workflow</span><span>Sample data</span></div><div class="stage"></div></div>
+</div></details>
+<details id="douyin" class="project" data-demo="platform" data-alias="抖音观看与互动记录 分别整理观看、喜欢和收藏，识别重复出现的作品。">
+<summary><span class="project-name">Douyin activity history</span><span class="hint">Demo</span><span class="plus" aria-hidden="true"></span><span class="summary">Track views, likes and saves separately when a post reappears.</span></summary>
+<div class="detail"><p>I compare item IDs and content types across snapshots of my own activity. Distinct actions stay separate. Missing dates and playback positions remain unknown.</p>
+<div class="demo js-only"><div class="demo-heading"><span>Workflow</span><span>Sample data</span></div><div class="stage"></div></div>
+</div></details>
+<details id="douyin-messages" class="project" data-demo="" data-alias="抖音消息查询 在本人已导出的消息库中检索会话、时间和正文。">
+<summary><span class="project-name">Douyin message search</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Search an existing local export by thread, date and text.</span></summary>
+<div class="detail"><p>Read-only SQLite queries resolve available conversation names and count messages by type. Results can be exported in chronological order for later review.</p>
+</div></details>
+<details id="web-history" class="project" data-demo="" data-alias="网页访问记录核对 把打开网页、播放视频和收藏内容分开统计。">
+<summary><span class="project-name">Browser visit reconciliation</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Keep page visits, video plays and saved items separate.</span></summary>
+<div class="detail"><p>The parser recognizes content URLs from three platforms and uses visit IDs for incremental updates. It separates navigation pages from content and records a page load as a visit.</p>
+</div></details>
+<details id="conversation" class="project" data-demo="" data-alias="会话上下文与回复辅助 围绕一段对话整理前后文，标出最后发言人和消息时间。">
+<summary><span class="project-name">Conversation context for drafting</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Prepare a thread for drafting with speaker labels and the latest message time.</span></summary>
+<div class="detail"><p>The tool identifies the most recent message and the last incoming one separately. It flags unread media and prepares context for a draft that I review and send myself.</p>
+</div></details>
+<details id="language" class="project" data-demo="" data-alias="聊天表达习惯分析 统计自己的消息长度、拆句方式、标点和常用表达。">
+<summary><span class="project-name">Writing patterns in chat</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Measure message length, punctuation and how I split replies across messages.</span></summary>
+<div class="detail"><p>I filter system notices and media placeholders from my own messages, then compare length distributions and recurring phrasing by conversation. The local report retains examples for review.</p>
+</div></details>
+</section>
+<section class="group" id="images"><h2>Photos & video</h2>
+<details id="photos" class="project" data-demo="portraits" data-alias="个人照片识别与筛选 检测照片中的人脸，按人数线索和画面占比初筛，再逐张复核。">
+<summary><span class="project-name">Portrait screening</span><span class="hint">Demo</span><span class="plus" aria-hidden="true"></span><span class="summary">Find possible portraits with face counts and frame coverage, then review the shortlist.</span></summary>
+<div class="detail"><p>I correct image orientation from EXIF and run OpenCV’s frontal face detector on thumbnails. Box counts and area guide the review sheet. A person checks the matches and identifies the subjects.</p>
+<div class="demo js-only"><div class="demo-heading"><span>Local software</span><span>Sample data</span></div><div class="stage"></div></div>
+</div></details>
+<details id="live-photo" class="project" data-demo="pairing" data-alias="实况照片配对 将 HEIC 或 JPEG 原片与对应的 MOV 短片配成一组。">
+<summary><span class="project-name">Live Photo pairing</span><span class="hint">Demo</span><span class="plus" aria-hidden="true"></span><span class="summary">Pair HEIC or JPEG stills with their MOV clips.</span></summary>
+<div class="detail"><p>I first compare asset identifiers, then check timestamps and names. Missing or ambiguous matches stay intact on a review list.</p>
+<div class="demo js-only"><div class="demo-heading"><span>Local software</span><span>Sample data</span></div><div class="stage"></div></div>
+</div></details>
+<details id="originals" class="project" data-demo="" data-alias="iCloud 原片归档 检查原片包的完整性，按拍摄日期归档并识别重复文件。">
+<summary><span class="project-name">iCloud originals archive</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Check exported originals, find duplicates and file them by capture date.</span></summary>
+<div class="detail"><p>Before import I check archive entries, byte sizes and file digests. EXIF and QuickTime supply capture times. A manifest maps camera names to final paths and lets an interrupted import resume.</p>
+</div></details>
+<details id="photo-timeline" class="project" data-demo="" data-alias="照片与视频时间线 对齐相机时钟和时区，抽取视频关键画面，生成按天排列的预览。">
+<summary><span class="project-name">Photo & video timeline</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Align timestamps across cameras and build daily previews with stills from video.</span></summary>
+<div class="detail"><p>I compare capture times, time-zone offsets and location cues across devices. Uncertain dates go to review, and preview files stay separate from originals.</p>
+</div></details>
+<details id="nas" class="project" data-demo="" data-alias="NAS 照片迁移与校验 沿用已有年月目录迁移照片，遇到同名的不同文件保留两个版本。">
+<summary><span class="project-name">NAS migration checks</span><span class="hint">Case study</span><span class="plus" aria-hidden="true"></span><span class="summary">Migrate media into existing folders without losing same-name variants.</span></summary>
+<div class="detail"><p>I compare file contents before choosing reuse or a distinct name. After transfer I read files back from network storage, verify SHA-256 digests and check that Live Photo pairs are intact.</p>
+</div></details>
+</section>
+<section class="group" id="records"><h2>Personal archives</h2>
+<details id="journal" class="project" data-demo="" data-alias="多来源日记与检索 把聊天、照片和当日工作整理为日记，按人物、日期和事件回查。">
+<summary><span class="project-name">Daily journal & search</span><span class="hint">Workflow</span><span class="plus" aria-hidden="true"></span><span class="summary">Index conversations, photos and work notes by event, date and person.</span></summary>
+<div class="detail"><p>Entries follow the event date and distinguish plans, first-hand experience and reported events. Each entry retains a source reference so late photos or messages can be reconciled.</p>
+</div></details>
+<details id="payments" class="project" data-demo="cost" data-alias="微信账单与实际支出 把商户付款、退款和已确认的分摊回款分开，算清自己实际承担的金额。">
+<summary><span class="project-name">WeChat Pay reconciliation</span><span class="hint">Demo</span><span class="plus" aria-hidden="true"></span><span class="summary">Separate payments, refunds and confirmed reimbursements to find the personal share.</span></summary>
+<div class="detail"><p>I match statement entries to their original transactions and check nearby records for refunds and shared costs. Unmatched transfers remain separate until their purpose is clear.</p>
+<div class="demo js-only"><div class="demo-heading"><span>Local software</span><span>Calculator</span></div><div class="stage"></div></div>
+</div></details>
+<details id="activity" class="project" data-demo="" data-alias="运动数据日汇总 将导出的运动记录按本地日期去重，汇总步数、距离与步行指标。">
+<summary><span class="project-name">Daily activity summaries</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Combine activity exports by local date and summarize steps, distance and walking metrics.</span></summary>
+<div class="detail"><p>The importer reconciles overlapping Health Auto Export JSON files. It sums daily step counts and distance, and uses the median for measurements such as walking speed.</p>
+</div></details>
+<details id="chat-album" class="project" data-demo="" data-alias="聊天年报与通话统计 把聊天日期、连续联系天数和通话时长排成适合手机阅读的图册。">
+<summary><span class="project-name">Conversation yearbook</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Turn chat days, consecutive activity and call duration into a phone-sized yearbook.</span></summary>
+<div class="detail"><p>I reconcile durations and duplicate call records before rendering the summary as a portrait PDF and an offline web album for page-by-page review.</p>
+</div></details>
+<details id="travel" class="project" data-demo="" data-alias="旅行影集与用餐记录 用照片、行程和消费记录串起一次旅行，还原每天去过的地点和餐馆。">
+<summary><span class="project-name">Travel albums & meal logs</span><span class="hint">Case study</span><span class="plus" aria-hidden="true"></span><span class="summary">Connect photos, travel plans and receipts into a day-by-day itinerary.</span></summary>
+<div class="detail"><p>I group photos by capture time and check them against trip notes and receipts. Plans stay distinct from confirmed visits. The final album links places, meals and images in a mobile layout.</p>
+</div></details>
+</section>
+<section class="group" id="science"><h2>Research & engineering</h2>
+<details id="mediterranean" class="project" data-demo="" data-alias="地中海浮标与涡旋数据分析 把 BGC-Argo 剖面与海洋涡旋匹配，比较深层叶绿素峰的形态。">
+<summary><span class="project-name">Mediterranean float & eddy analysis</span><span class="hint">Published code</span><span class="plus" aria-hidden="true"></span><span class="summary">Match BGC-Argo profiles to eddies and compare deep chlorophyll maxima.</span></summary>
+<div class="detail"><p>The archive includes processed data for 5,903 profiles from 71 floats, model outputs, figure inputs and Python and MATLAB scripts. Joint work with Fenfen Liu.</p>
+<p class="archive-link"><a class="ext" href="https://doi.org/10.5281/zenodo.24807035" target="_blank" rel="noopener noreferrer">Open the data and code on Zenodo<svg class="arrow" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3 M4 3h9v9"/></svg></a></p>
+</div></details>
+<details id="southern-ocean" class="project" data-demo="" data-alias="南大洋锋面观测与绘图 整理南象海豹搭载的传感器记录，复现锋面附近的叶绿素剖面图。">
+<summary><span class="project-name">Southern Ocean front analysis</span><span class="hint">Published code</span><span class="plus" aria-hidden="true"></span><span class="summary">Reproduce chlorophyll sections at fronts from sensors carried by southern elephant seals.</span></summary>
+<div class="detail"><p>The archive links 4,188 profiles to 786 sampling events and includes analysis inputs, figure data, Python scripts and source documentation. Joint work with Fenfen Liu.</p>
+<p class="archive-link"><a class="ext" href="https://doi.org/10.5281/zenodo.24944365" target="_blank" rel="noopener noreferrer">Open the data and code on Zenodo<svg class="arrow" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3 M4 3h9v9"/></svg></a></p>
+</div></details>
+<details id="verification" class="project" data-demo="" data-alias="科研图表与结果复核 从成品报告中提取图表数据，重新计算关键数字并检查一致性。">
+<summary><span class="project-name">Research figure verification</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Recover figure inputs from a finished report and recompute key values.</span></summary>
+<div class="detail"><p>I bundle calculation tables with the report, then reopen the finished document and check figure identifiers, sample counts, definitions and reported values against an independent calculation.</p>
+</div></details>
+<details id="research-archive" class="project" data-demo="" data-alias="科研项目版本与备份 按研究轮次记录修改、复算入口和交付版本，核验本地备份。">
+<summary><span class="project-name">Research versioning & backup</span><span class="hint">Local software</span><span class="plus" aria-hidden="true"></span><span class="summary">Track revisions, reproduction commands and verified backups for each research round.</span></summary>
+<div class="detail"><p>Python and Git check project boundaries and existing edits before selecting files from a manifest. Raw observations remain separate from scripts. The backup is checked against the manifest and file digests.</p>
+</div></details>
+<details id="land-grid" class="project" data-demo="grid" data-alias="世界海陆网格重建 用几何图形近似大陆和岛屿，在 2° 网格上逐点判断海陆。">
+<summary><span class="project-name">A land–ocean grid from memory</span><span class="hint">Demo</span><span class="plus" aria-hidden="true"></span><span class="summary">Approximate coastlines with geometric shapes on a two-degree grid.</span></summary>
+<div class="detail"><p>This experiment uses a model’s geographic knowledge to sketch coastlines from polygons and ellipses. It tests 16,200 cell centers. The view below shows the resulting approximation, including its errors.</p>
+<div class="demo js-only" data-grid="00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007e000000000000000000000000000000000000001fe1ffffc000000007fc00020000000000000000000001feffffff0000fe00000000f800000000000000000000fc07fffff80007c000060000000000000000000000001fe01fffff0000000001e07fffe003fe0000000001f78000f8fffff000000000781ffffffff0000000000001fff01fc7fffe000000000e3fffffffffff000003fffffffff1fc3fff000003fe003ffffffffffffffe01ffffffffffdfc1ffc000007fffffffffffffffffffe03ffffffffffdfc0ff03e001f7ffffffffffffffffffe01ffffffffffef807c000003f7ffffffffffffffffff001ffffffffc0000018000007e7fffffffffffffffffe000f80fffffc01800000000c7efffffffffffffffffe00000001ffffc01f80000000c187fffffffffffffff3e00000000ffffe01fe0000006c11fffffffffffffffe3c000fe0007ffff03ff8000006c7ffffffffffffffffc18000000003ffffffffe000006dfffffffffffffffffc00000000001fffffffff0000003fffffffffffffffffc00000000000ffffffff60000007fffffffffffffffffc00000000000fffffff800000007f7f87fffffffffff8400000000000fffffff00000007f39f03ffffffffffe0e00000000000ffffffc00000007e26f87ffffffffffc08000000000007fffff000000007c2047fffffffffffe08000000000007fffff00000000700c03ffffffffffe608000000000003fffff000000001fe022ffffffffffe4f0000000000001ffffc000000003fe000ffffffffffc100000000000000ffffc000000007ffffdffffffffffe0000000000000003ff8c00000000fffffffcffffffffe0000000000000003fc0400000001fffffcff3fffffffc0000000000000001f80100000001fffffe7fe7ffffffe0000000000000000781e80000003ffffff7fe07fffff200000000030000007c0fc0000007ffffff3fc03f8ff8000000000000000003c00f0000007ffffffbf803f07fc200000000000000001fc000000007ffffff9f001e07f020000000000000000006000000007ffffffde001c03f020000000000000000003000000003ffffffc0001c09f0200000000000000000018fe000001fffffffe000c09f000000000000000000000fff000001fffffffe000a00e00c0000000000000000001ff800000fffffffe000200c0180000000000000000001fff00000607ffffe000006c0100000000000000000001fff00000003ffffc000003c7800000000000000000001fff80000003ffff00000018ff00000000000000000083fffc0000003fffc0000000cfc00000000000000000003ffff8000001fffc000000067c0f800000000000000003ffffe000001fffc00000006040fe00000000000000003fffff000001fffc00000003e003f18000000000000003fffff000001fffc000000000fc0786000000000000001ffffe000001fffc000000000000002000000000000000ffffc000000fff84000000000138000000000000000007fffc000000fff8e000000000ffc000000000000000003fffc000000fff0e000000001ffc000000000000000001fffc000000fff0e000000007ffe000000000000000001fff80000007fe0e00000000ffff00c000000000000001fff00000007fe0e00000001ffff800000000000000001ffc00000007fe0400000003ffff800000000000000001ff800000007fc0000000001ffffc00000000000000001ff800000003fc0000000001ffffe00000000000000003ff000000003f80000000001ffffc00000000000000003ff000000001f00000000000f0ffc00000000000000003fe000000000000000000000007fc00800000000000007fc000000000000000000000001f800c00000000000007f00000000000000000000000000000c00000000000007e00000000000000000000000003001e00000000000007c0000000000000000000000000300300000000000000780000000000000000000000000000700000000000000780000000000000000000000000000600000000000000700000000000000000000000000000000000000000000718000000000000000000000000000000000000000000380000000000000000000000000000000000000000000180010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038000000000000000000000000000000000000000000070000000000000ff01ffffffff0000000000000000000e000000000007fffffffffffffe000000000000000003c0000007ffffffffe1fffffffffc0000000000000fffe0000003fffffffffe1ffffffffff0000001fffffffffff00000ffffffffffffffffffffffc00003ffffffffe0000001ffffffffffffffffffffffff80000ffffffffe0000001fffffffffffffffffffffffc00000ffffffffe0000001fffffffffffffffffffffffc00000ffffffffe0000001fffffffffffffffffffffffc00000fffffffffffffffffffffffffffffffffffffffc00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"><div class="demo-heading"><span>Experiment</span><span>2° grid</span></div><div class="stage"></div></div>
+</div></details>
+</section>
+</div></div>
+</main>
+<footer class="frame foot">
+<div class="footlinks"><a class="ext" href="https://orcid.org/0009-0007-9119-5497" target="_blank" rel="noopener noreferrer">ORCID<svg class="arrow" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3 M4 3h9v9"/></svg></a><a class="ext" href="https://github.com/wangandwang29-ctrl" target="_blank" rel="noopener noreferrer">GitHub<svg class="arrow" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3 M4 3h9v9"/></svg></a></div>
+
+<a href="#top" class="back">Back to top ↑</a>
+</footer>
+</body></html>
